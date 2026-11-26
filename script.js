@@ -34,15 +34,12 @@ topics.forEach(topic => {
 
     topic.addEventListener('click', function () {
 
-        // Remove active class from all sidebar options
         topics.forEach(item => {
             item.classList.remove('active_topic');
         });
 
-        // Add active class to clicked option
         this.classList.add('active_topic');
 
-        // Simulation section
         if (this === simulationTopic) {
 
             simulate.style.display = 'block';
@@ -55,7 +52,6 @@ topics.forEach(topic => {
             aboutSection.style.display = 'block';
         }
 
-        // // Other sections currently have no content
         // else {
 
         //     simulate.style.display = 'none';
@@ -120,12 +116,10 @@ function highlightCurrentPage(page) {
         element.classList.remove('active_page');
     });
 
-    // Highlight logical page
     if (logicalPages[page]) {
         logicalPages[page].classList.add('active_page');
     }
 
-    // Highlight virtual memory page
     diskBlocks.forEach(block => {
 
         if (Number(block.dataset.page) === page) {
@@ -294,7 +288,6 @@ function simulateLRU(referenceString, frameCount) {
 
             status = "Page Hit";
 
-            // Page was just used
             lastUsed.set(page, index);
 
         }
@@ -305,21 +298,16 @@ function simulateLRU(referenceString, frameCount) {
 
             status = "Page Fault";
 
-
-            // Look for empty frame
             const emptyFrameIndex = frames.indexOf(-1);
 
 
             if (emptyFrameIndex !== -1) {
 
-                // Empty frame exists
                 frames[emptyFrameIndex] = page;
 
             }
 
             else {
-
-                // Find least recently used frame
 
                 let lruFrameIndex = 0;
 
@@ -342,13 +330,9 @@ function simulateLRU(referenceString, frameCount) {
                     }
                 }
 
-
-                // Replace LRU page
                 frames[lruFrameIndex] = page;
             }
 
-
-            // Record usage time
             lastUsed.set(page, index);
         }
 
@@ -378,8 +362,6 @@ function simulateOptimal(referenceString, frameCount) {
 
     const simulation = [];
 
-
-    // Process every page
     referenceString.forEach((page, index) => {
 
         let status;
@@ -398,8 +380,6 @@ function simulateOptimal(referenceString, frameCount) {
 
             status = "Page Fault";
 
-
-            // Find an empty frame
             const emptyFrameIndex = frames.indexOf(-1);
 
             if (emptyFrameIndex !== -1) {
@@ -414,8 +394,6 @@ function simulateOptimal(referenceString, frameCount) {
 
                 let farthestUse = -1;
 
-
-                // Check every page currently in memory
                 for (let i = 0; i < frameCount; i++) {
 
                     const currentPage = frames[i];
@@ -451,8 +429,6 @@ function simulateOptimal(referenceString, frameCount) {
                     }
                 }
 
-
-                // Replace selected page
                 frames[pageToReplaceIndex] = page;
             }
         }
@@ -478,12 +454,10 @@ function updatePageTable(frames) {
     const rows =
         document.querySelectorAll('.page_table_row');
 
-    // First make every page invalid
     rows.forEach(row => {
         row.children[1].textContent = "-";
     });
 
-    // Put each page in its current frame
     frames.forEach((page, frameIndex) => {
 
         if (page !== -1 && rows[page]) {
@@ -529,24 +503,18 @@ function generateResultsTable(referenceString, frameCount, simulationResult) {
 
         const row = document.createElement("tr");
 
-
-        // Step
         const stepCell = document.createElement("td");
 
         stepCell.textContent = index + 1;
 
         row.appendChild(stepCell);
 
-
-        // Page
         const pageCell = document.createElement("td");
 
         pageCell.textContent = step.page;
 
         row.appendChild(pageCell);
 
-
-        // Frames
         step.frames.forEach((frame) => {
 
             const frameCell = document.createElement("td");
@@ -557,8 +525,6 @@ function generateResultsTable(referenceString, frameCount, simulationResult) {
             row.appendChild(frameCell);
         });
 
-
-        // Status
         const statusCell = document.createElement("td");
 
         statusCell.textContent = step.status;
@@ -640,23 +606,18 @@ function addResultRow(stepNumber, step) {
 
     const row = document.createElement("tr");
 
-    // Step
     const stepCell = document.createElement("td");
 
     stepCell.textContent = stepNumber;
 
     row.appendChild(stepCell);
 
-
-    // Page
     const pageCell = document.createElement("td");
 
     pageCell.textContent = step.page;
 
     row.appendChild(pageCell);
 
-
-    // Frames
     step.frames.forEach(frame => {
 
         const frameCell = document.createElement("td");
@@ -668,8 +629,6 @@ function addResultRow(stepNumber, step) {
 
     });
 
-
-    // Status
     const statusCell = document.createElement("td");
 
     statusCell.textContent = step.status;
@@ -709,35 +668,27 @@ async function animateSimulation(
 
         currentStep = i;
 
-        // Highlight current page
         highlightCurrentPage(step.page);
 
-        // Wait so user can see the selected page
         await delay(700);
 
-        // Update physical memory
         updatePhysicalMemory(step.frames);
 
-        // Update page table
         updatePageTable(step.frames);
 
-        // Add this step to result table
         addResultRow(i + 1, step);
 
-        // Wait before next reference
         await delay(800);
     }
 
     isAnimating = false;
 
-    // Remove page highlighting
     document
         .querySelectorAll('.active_page')
         .forEach(element => {
             element.classList.remove('active_page');
         });
 
-    // Show statistics only after simulation is complete
     stats.style.display = 'block';
 }
 
@@ -832,9 +783,6 @@ simulateBtn.addEventListener('click', function () {
     results.style.display = 'block';
     resultsTable.style.display = 'block';
     stats.style.display = 'none';
-
-
-    // Generate memory structures
 
     generateLogicalMemory(referenceString);
 
