@@ -754,6 +754,8 @@ function validateInputs() {
 }
 
 simulateBtn.addEventListener('click', function () {
+    if(isAnimating) return;
+    
     const input = validateInputs();
 
     if (!input) return;
